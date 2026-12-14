@@ -1,22 +1,22 @@
 ### Department of Physics, Indiana University Bloomington
-# Seradjeh Group: Topological Many-Body Quantum Dynamics
+# Topological Many-Body Quantum Dynamics
 
+The research in the Seradjeh group focuses on the theoretical study and understanding of quantum many-body phases realized in and out of equilibrium, for example, when electrons are subjected to external periodic forces such as strong lasers. We are also interested in the realization and novel uses of such phases, both in materials and synthetic systems, that could lead to breakthrough technologies.
 
-We study emergent and exotic phenomena in condensed matter physics, atomic physics, and quantum information. Our research explores topological phases of matter, out-of-equilibrium dynamics, and quantum materials to uncover fundamental physics and advance quantum science.
+We are members of the Indiana University [Quantum Science and Engineering Center](https://qsec.indiana.edu).
 
 ### Core Research Areas
 
-* Topological Many-Body Systems: topological phases, correlated quantum matter, fractionalization
-* Quantum Dynamics: periodically driven systems, non-equilibrium behavior
-* Quantum Materials & Information: low-dimensional materials, platforms for quantum information
+* **Topological Phases:** Topological insulators and superconductors; Realization and detection of fractional particles; Topological invariants and indices.
+* **Quantum Dynamics:** Driven Quantum Systems; Floquet topological phases; Floquet engineering; Dynamical probes; Non-Equilibrium Dynamics of Many-Body Quantum Systems.
+* **Correlated Quantum Matter:** Novel phases of matter; Critical phenomena; Exciton Condensation; Superconductivity.
+* **Quantum Field Theory:** QFT in condensed matter systems; Topological QFT in low dimensions.
 
 ### Open Science & Repositories
 
-* Publication Code: Open-source simulation scripts and numerical code accompanying our peer-reviewed publications and arXiv preprints.
-* Community Initiatives: Collaborating on open scientific infrastructure, including the Virtual Science Forum.
+* **Code:** Open-source simulation scripts and numerical code accompanying our peer-reviewed publications and arXiv preprints. We are in the process of making all our previous codes available as well.
+* **Community Initiatives:** Collaborating on open scientific infrastructure, including the [Virtual Science Forum](https://virtualscienceforum.org/).
 
-### Join & Connect
+### Connect
 
-* Prospective Students: We welcome inquiries from motivated graduate and undergraduate students interested in theoretical and computational quantum physics
-* Affiliations: Member of the Indiana University Quantum Science and Engineering Center
-* More Information: Visit our group website, contact page, and LinkedIn listed in our organization profile
+We welcome inquiries from motivated graduate and undergraduate students interested in theoretical and computational quantum physics. For more Information, visit our [group website](https://qdyn.physics.indiana.edu).
