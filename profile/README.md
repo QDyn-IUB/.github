@@ -12,7 +12,7 @@ We are members of the Indiana University [Quantum Science and Engineering Center
 * **Correlated Quantum Matter:** Novel phases of matter; Critical phenomena; Exciton Condensation; Superconductivity.
 * **Quantum Field Theory:** QFT in condensed matter systems; Topological QFT in low dimensions.
 
-### Open Science & Repositories
+### Open Science
 
 * **Code:** Open-source simulation scripts and numerical code accompanying our peer-reviewed publications and arXiv preprints. We are in the process of making all our previous codes available as well.
 * **Community Initiatives:** Collaborating on open scientific infrastructure, including the [Virtual Science Forum](https://virtualscienceforum.org/).
