@@ -1,0 +1,65 @@
+name: Sync Zotero BibTeX
+
+on:
+  schedule:
+    - cron: "0 6 * * *"        # Daily backstop at 06:00 UTC
+  workflow_dispatch:            # Manual "Run workflow" button
+  repository_dispatch:
+    types: [zotero-changed]     # Optional external trigger when the Zotero library changes
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# Never run two syncs at once
+concurrency:
+  group: zotero-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch .bib files from Zotero
+        env:
+          ZOTERO_API_KEY: ${{ secrets.ZOTERO_API_KEY }}
+          QDYN_PUBS_KEY: ${{ secrets.QDYN_PUBS_KEY }}
+          QDYN_READING_KEY: ${{ secrets.QDYN_READING_KEY }}
+        run: python scripts/sync_bib.py
+
+      - name: Open or update the sync pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add bib/*.bib
+
+          if git diff --staged --quiet; then
+            echo "No BibTeX changes."
+            # Zotero matches main again: close any sync PR that is now stale
+            if gh pr view zotero-sync --json state -q .state 2>/dev/null | grep -q OPEN; then
+              gh pr close zotero-sync --delete-branch --comment "Zotero now matches main; nothing to merge."
+            fi
+            exit 0
+          fi
+
+          git switch -c zotero-sync
+          git commit -m "Update QDyn BibTeX exports from Zotero"
+          git push --force origin zotero-sync
+
+          # One open sync PR at a time: a new run updates it instead of opening another
+          if ! gh pr view zotero-sync --json state -q .state 2>/dev/null | grep -q OPEN; then
+            gh pr create --base main --head zotero-sync \
+              --title "Zotero sync: update BibTeX exports" \
+              --body "Automated export from the QDyn Zotero group. Before merging, check the diff for deleted entries: a deleted entry breaks any paper that cites it. Fix problems in Zotero, not in these files."
+          fi
